@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galih Aji Arganata — 3D Design Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F1EC;
+    --panel:#FFFFFF;
+    --ink:#0A0A0A;
+    --muted:#4A4A45;
+    --border:#0A0A0A;
+    --accent:#FF4B1F;
+
+    --c1:#2E6B3E; /* overview - green */
+    --c2:#2C4C8C; /* market - blue */
+    --c3:#D6491F; /* packages - orange-red */
+    --c4:#9A2F63; /* price - magenta */
+    --c5:#D6A122; /* documents - yellow/gold */
+    --c6:#128075; /* onboarding - teal */
+    --c7:#3B3F9B; /* strategy - indigo */
+    --c8:#5B6B1E; /* platforms - olive */
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'JetBrains Mono', monospace;
+  }
+  .app{display:flex; max-width:1280px; margin:0 auto; min-height:100vh; align-items:flex-start;}
+
+  /* SIDEBAR */
+  .sidebar{
+    width:300px; flex-shrink:0;
+    padding:24px;
+    display:flex; flex-direction:column; gap:14px;
+    position:sticky; top:0;
+  }
+  .tab-btn{
+    all:unset; cursor:pointer;
+    padding:16px 18px;
+    color:#fff;
+    display:flex; flex-direction:column; gap:6px;
+    border:3px solid var(--border);
+    box-shadow:5px 5px 0 var(--border);
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .tab-btn:hover{transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--border);}
+  .tab-btn.active{transform:translate(5px,5px); box-shadow:0 0 0 var(--border);}
+  .tab-idx{font-size:11px; letter-spacing:0.08em; font-weight:700; opacity:0.9;}
+  .tab-title{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px; line-height:1.25; text-transform:uppercase;}
+
+  .t1{background:var(--c1);} .t2{background:var(--c2);} .t3{background:var(--c3);}
+  .t4{background:var(--c4);} .t5{background:var(--c5); color:#0A0A0A;} .t6{background:var(--c6);}
+  .t7{background:var(--c7);} .t8{background:var(--c8);}
+
+  /* MAIN PANEL */
+  .panel{
+    flex:1;
+    background:var(--panel);
+    padding:56px 56px 80px;
+    min-width:0;
+    border-left:3px solid var(--border);
+  }
+  .panel h1{
+    font-family:'Space Grotesk', sans-serif; font-weight:800;
+    font-size:clamp(30px,4.4vw,46px);
+    margin:0 0 20px;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+  }
+  .rule{border:none; border-top:4px solid var(--ink); margin:0 0 22px;}
+  .sub{
+    color:var(--ink); font-size:15.5px; font-weight:500;
+    max-width:640px; margin:0 0 32px; line-height:1.55;
+    background:#FFF4CC; border:2px solid var(--border); padding:12px 16px;
+    box-shadow:4px 4px 0 var(--border);
+  }
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+
+  .num-list{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:760px){.num-list{grid-template-columns:1fr;}}
+  .num-row{
+    display:flex; align-items:baseline; gap:12px;
+    padding:12px 14px;
+    font-size:14px; font-weight:500;
+    border:2px solid var(--border);
+    background:var(--bg);
+  }
+  .num-row .n{color:#fff; background:var(--ink); font-size:11px; font-weight:700; flex-shrink:0; padding:2px 6px;}
+
+  .service-block{margin-bottom:44px;}
+  .service-block h2{
+    font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:22px; margin:0 0 6px; text-transform:uppercase;
+  }
+  .service-block .svc-desc{color:var(--muted); font-size:13.5px; margin-bottom:16px; font-weight:500;}
+  .tier-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media(max-width:900px){.tier-grid{grid-template-columns:1fr;}}
+  .tier-card{
+    background:var(--panel); border:3px solid var(--border); padding:18px 18px 20px;
+    box-shadow:6px 6px 0 var(--border);
+  }
+  .tier-card .tier-name{
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:#fff;
+    display:inline-block; padding:4px 10px; margin-bottom:12px; border:2px solid var(--border);
+  }
+  .tier-basic .tier-name{background:var(--c8);}
+  .tier-standard .tier-name{background:var(--c3);}
+  .tier-premium .tier-name{background:var(--c5); color:#0A0A0A;}
+  .tier-card .tier-price{font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:19px; margin-bottom:10px;}
+  .tier-card ul{margin:0; padding-left:16px; font-size:12.8px; line-height:1.75; font-weight:500;}
+  .tier-card ul li{margin-bottom:2px;}
+
+  .doc-card{
+    display:grid; grid-template-columns:52px 1fr; gap:16px;
+    padding:22px; margin-bottom:16px;
+    border:3px solid var(--border);
+    box-shadow:6px 6px 0 var(--border);
+    background:var(--panel);
+  }
+  .doc-num{
+    font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:22px; color:#fff;
+    background:var(--c5); color:#0A0A0A; width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--border);
+  }
+  .doc-card h3{font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:17px; margin:0 0 8px; text-transform:uppercase;}
+  .doc-card .when{font-size:11px; font-weight:700; color:#fff; background:var(--accent); display:inline-block; padding:3px 8px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px; border:2px solid var(--border);}
+  .doc-card p{margin:0 0 10px; font-size:13.5px; line-height:1.65; font-weight:500;}
+  .doc-card .includes{font-size:12px; font-weight:700; color:var(--muted); border-top:2px dashed var(--border); padding-top:8px;}
+
+  .steps{position:relative; padding-left:4px;}
+  .step{
+    display:grid; grid-template-columns:40px 1fr; gap:16px;
+    padding-bottom:24px; position:relative;
+  }
+  .step:not(:last-child)::before{
+    content:""; position:absolute; left:19px; top:42px; bottom:0; width:2px; background:var(--border);
+  }
+  .step-num{
+    width:40px; height:40px; background:var(--c6); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:15px; flex-shrink:0;
+    border:2px solid var(--border);
+  }
+  .step h3{font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:16px; margin:0 0 6px; text-transform:uppercase;}
+  .step p{margin:0; font-size:13.5px; font-weight:500; line-height:1.6;}
+  .step .tip{font-size:12px; font-weight:700; color:var(--accent); margin-top:8px;}
+
+  .simple-card{padding:18px 20px; margin-bottom:14px; border:2px solid var(--border); background:var(--bg);}
+  .simple-card h3{font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:16px; margin:0 0 6px; text-transform:uppercase;}
+  .simple-card p{margin:0; font-size:13.5px; font-weight:500; line-height:1.6;}
+
+  .note-box{
+    margin-top:24px; padding:18px 20px; background:var(--ink); color:#fff;
+    font-size:13px; font-weight:500; line-height:1.65; border:3px solid var(--border);
+  }
+  .note-box strong{color:var(--c5);}
+
+  @media(max-width:900px){
+    .app{flex-direction:column;}
+    .sidebar{width:100%; flex-direction:row; overflow-x:auto; padding:16px; gap:10px; position:static;}
+    .tab-btn{min-width:190px;}
+    .panel{padding:32px 20px 60px; border-left:none; border-top:3px solid var(--border);}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <button class="tab-btn t1 active" data-tab="1"><span class="tab-idx">01 / 08</span><span class="tab-title">Overview</span></button>
+    <button class="tab-btn t2" data-tab="2"><span class="tab-idx">02 / 08</span><span class="tab-title">Market Research</span></button>
+    <button class="tab-btn t3" data-tab="3"><span class="tab-idx">03 / 08</span><span class="tab-title">Packages &amp; Deliverables</span></button>
+    <button class="tab-btn t4" data-tab="4"><span class="tab-idx">04 / 08</span><span class="tab-title">Price List</span></button>
+    <button class="tab-btn t5" data-tab="5"><span class="tab-idx">05 / 08</span><span class="tab-title">Order Documents</span></button>
+    <button class="tab-btn t6" data-tab="6"><span class="tab-idx">06 / 08</span><span class="tab-title">Client Onboarding</span></button>
+    <button class="tab-btn t7" data-tab="7"><span class="tab-idx">07 / 08</span><span class="tab-title">Strategy</span></button>
+    <button class="tab-btn t8" data-tab="8"><span class="tab-idx">08 / 08</span><span class="tab-title">Where to Post Work</span></button>
+  </nav>
+
+  <main class="panel">
+
+    <!-- 1 OVERVIEW -->
+    <div class="tab-content active" id="tab-1">
+      <h1>Overview</h1>
+      <hr class="rule">
+      <p class="sub">Two income streams, built on the same skill set — one active, one passive.</p>
+      <div class="num-list">
+        <div class="num-row"><span class="n">A</span>Service income — custom client work, priced per project</div>
+        <div class="num-row"><span class="n">B</span>Product income — pre-made assets sold repeatedly on marketplaces</div>
+        <div class="num-row"><span class="n">·</span>10+ years experience, top-rated on Fastwork (74+ orders)</div>
+        <div class="num-row"><span class="n">·</span>IMDb credited artist</div>
+        <div class="num-row"><span class="n">·</span>2× Behance "Best Of" (Widarto Impact)</div>
+        <div class="num-row"><span class="n">·</span>Based in Malang, Indonesia</div>
+      </div>
+      <div class="note-box">The skill is proven. What's missing is structure — this plan gives each stream its own pricing, documents, and workflow so nothing runs on guesswork.</div>
+    </div>
+
+    <!-- 2 MARKET RESEARCH -->
+    <div class="tab-content" id="tab-2">
+      <h1>Market Research</h1>
+      <hr class="rule">
+      <p class="sub">2026 freelance and marketplace pricing data — the ground truth behind the price list.</p>
+      <div class="num-list">
+        <div class="num-row"><span class="n">01</span>Product visualization package: $200–1,000+ (intl.)</div>
+        <div class="num-row"><span class="n">02</span>Single 3D product render: $118–250</div>
+        <div class="num-row"><span class="n">03</span>Full brand visual system: $800–3,000+</div>
+        <div class="num-row"><span class="n">04</span>3D product animation: $250–1,260</div>
+        <div class="num-row"><span class="n">05</span>Simple 3D element/part design: $50–150</div>
+        <div class="num-row"><span class="n">06</span>Hourly rate, experienced 3D designer: $45–125/hr</div>
+        <div class="num-row"><span class="n">07</span>IconScout royalty, premium downloads: up to 70%</div>
+        <div class="num-row"><span class="n">08</span>IconScout royalty, API sales: up to 40%</div>
+      </div>
+      <div class="note-box">Current work (Bonita Coffee, Vere &amp; Co, Benebites, Klar) already sits at the higher end of the "product visualization package" tier — the work isn't underpriced, the rates likely are.</div>
+    </div>
+
+    <!-- 3 PACKAGES -->
+    <div class="tab-content" id="tab-3">
+      <h1>Packages &amp; Deliverables</h1>
+      <hr class="rule">
+      <p class="sub">What the client actually receives at each tier — so a quote never needs explaining twice.</p>
+
+      <div class="service-block">
+        <h2>Single Product Render</h2>
+        <p class="svc-desc">One hero product shot, used for a listing, ad, or single feature image.</p>
+        <div class="tier-grid">
+          <div class="tier-card tier-basic"><span class="tier-name">Basic</span><div class="tier-price">$80–120</div>
+            <ul><li>1 hero angle, fixed camera</li><li>1 background/scene style</li><li>2000×2000px JPG</li><li>1 revision round</li><li>3-day turnaround</li><li>Personal / social use license</li></ul>
+          </div>
+          <div class="tier-card tier-standard"><span class="tier-name">Standard</span><div class="tier-price">$150–200</div>
+            <ul><li>Hero angle + 1 alt angle</li><li>Custom background/scene</li><li>High-res JPG + transparent PNG</li><li>2 revision rounds</li><li>3-day turnaround</li><li>Commercial use license</li></ul>
+          </div>
+          <div class="tier-card tier-premium"><span class="tier-name">Premium</span><div class="tier-price">$250+</div>
+            <ul><li>Hero angle + 2 alt angles</li><li>Fully custom scene/set design</li><li>PNG + optional source file</li><li>Unlimited revisions in scope</li><li>2-day rush option</li><li>Full commercial + ad usage license</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <h2>Product Visualization Package</h2>
+        <p class="svc-desc">Multi-scene set for a full listing gallery, landing page, or campaign.</p>
+        <div class="tier-grid">
+          <div class="tier-card tier-basic"><span class="tier-name">Basic</span><div class="tier-price">$250–350</div>
+            <ul><li>3 scenes, fixed angles</li><li>1 background style throughout</li><li>JPG delivery</li><li>1 revision round</li><li>5-day turnaround</li></ul>
+          </div>
+          <div class="tier-card tier-standard"><span class="tier-name">Standard</span><div class="tier-price">$400–600</div>
+            <ul><li>4–5 scenes, varied angles</li><li>1 lifestyle/context scene</li><li>JPG + PNG</li><li>2 revision rounds</li><li>Social crop set included</li><li>5–7 day turnaround</li></ul>
+          </div>
+          <div class="tier-card tier-premium"><span class="tier-name">Premium</span><div class="tier-price">$700–1,000</div>
+            <ul><li>5+ scenes: hero, lifestyle, close-up, flat lay</li><li>PNG with transparent option</li><li>Source file (add-on)</li><li>Unlimited revisions in scope</li><li>7–10 day turnaround</li><li>Full commercial + ad campaign license</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <h2>Packaging Mockup Design</h2>
+        <p class="svc-desc">Applying a client's label/design onto a realistic 3D packaging mockup.</p>
+        <div class="tier-grid">
+          <div class="tier-card tier-basic"><span class="tier-name">Basic</span><div class="tier-price">$150–200</div>
+            <ul><li>1 mockup angle</li><li>JPG delivery</li><li>1 revision round</li><li>3-day turnaround</li></ul>
+          </div>
+          <div class="tier-card tier-standard"><span class="tier-name">Standard</span><div class="tier-price">$250–400</div>
+            <ul><li>2–3 mockup angles</li><li>PNG delivery</li><li>Editable smart-object file</li><li>2 revision rounds</li><li>4-day turnaround</li></ul>
+          </div>
+          <div class="tier-card tier-premium"><span class="tier-name">Premium</span><div class="tier-price">$500+</div>
+            <ul><li>Full set: 3–5 angles + lifestyle context</li><li>PNG + editable source file</li><li>Unlimited revisions in scope</li><li>5–7 day turnaround</li><li>Commercial license</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <h2>3D Element Pack</h2>
+        <p class="svc-desc">Standalone 3D objects/icons — for marketplace listing or a client's own UI/marketing use.</p>
+        <div class="tier-grid">
+          <div class="tier-card tier-basic"><span class="tier-name">Basic</span><div class="tier-price">$120–180</div>
+            <ul><li>5 elements, 1 style/material set</li><li>PNG render delivery</li><li>1 revision round</li><li>3-day turnaround</li></ul>
+          </div>
+          <div class="tier-card tier-standard"><span class="tier-name">Standard</span><div class="tier-price">$200–350</div>
+            <ul><li>8–10 elements, 2 style variants</li><li>PNG + OBJ/FBX on request</li><li>2 revision rounds</li><li>5-day turnaround</li></ul>
+          </div>
+          <div class="tier-card tier-premium"><span class="tier-name">Premium</span><div class="tier-price">$400+</div>
+            <ul><li>10+ elements, multiple angles each</li><li>Full source files (OBJ/FBX/Blend)</li><li>Unlimited revisions in scope</li><li>Marketplace-ready tagging/optimization</li><li>7-day turnaround</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <h2>Full Brand Visual System</h2>
+        <p class="svc-desc">Agency-tier scope, like the Bonita Coffee / Vere &amp; Co projects — packaging, lifestyle scenes, and elements under one art direction.</p>
+        <div class="tier-grid">
+          <div class="tier-card tier-standard"><span class="tier-name">Standard</span><div class="tier-price">$800–1,200</div>
+            <ul><li>Packaging mockup + 3 lifestyle scenes</li><li>Basic 3D element set</li><li>Unified art direction</li><li>2 revision rounds</li><li>10–14 day turnaround</li></ul>
+          </div>
+          <div class="tier-card tier-premium"><span class="tier-name">Premium</span><div class="tier-price">$1,500–3,000</div>
+            <ul><li>Packaging + 5+ lifestyle scenes + element pack</li><li>Social media crop set</li><li>Dedicated art direction call</li><li>Unlimited revisions in scope</li><li>14–21 day turnaround</li><li>Full commercial + ad usage license</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 PRICE LIST -->
+    <div class="tab-content" id="tab-4">
+      <h1>Price List</h1>
+      <hr class="rule">
+      <p class="sub">Two rate cards, kept on separate channels — international clients in USD, local/Fastwork clients in IDR.</p>
+      <div class="num-list">
+        <div class="num-row"><span class="n">·</span>Single render — $80–250 / Rp 800rb–3jt</div>
+        <div class="num-row"><span class="n">·</span>Visualization package — $250–1,000 / Rp 2.5jt–10jt</div>
+        <div class="num-row"><span class="n">·</span>Packaging mockup — $150–500+ / Rp 1.5jt–5jt+</div>
+        <div class="num-row"><span class="n">·</span>3D element pack — $120–400+ / Rp 1.2jt–4.5jt+</div>
+        <div class="num-row"><span class="n">·</span>Full brand system — $800–3,000 / agency-quoted</div>
+        <div class="num-row"><span class="n">·</span>Rush delivery (48hr) — +30–50% any tier</div>
+      </div>
+      <div class="note-box">IDR local rates run roughly a third to a half of USD international rates — normal for the Indonesian market. Full breakdown per tier is in the Packages &amp; Deliverables tab. Marketplace assets (IconScout/UI8) earn royalties instead of a fixed price — target 5–10 new uploads/week in one niche.</div>
+    </div>
+
+    <!-- 5 ORDER DOCUMENTS -->
+    <div class="tab-content" id="tab-5">
+      <h1>Order Documents</h1>
+      <hr class="rule">
+      <p class="sub">What to send when an order comes through WhatsApp — in the order it's actually needed.</p>
+
+      <div class="doc-card">
+        <div class="doc-num">01</div>
+        <div><h3>Quotation (Surat Penawaran)</h3>
+          <div class="when">Before any payment</div>
+          <p>Itemized scope, price per item, total, revision count, timeline, and a validity window (e.g. "valid 7 days") so pricing doesn't get renegotiated later.</p>
+          <div class="includes">Includes: scope list, unit price, total, timeline, validity date</div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">02</div>
+        <div><h3>Invoice</h3>
+          <div class="when">After quotation accepted</div>
+          <p>Formal request for payment — usually a 50% down payment to start, with the balance invoiced again on delivery. Include bank/e-wallet details and a due date.</p>
+          <div class="includes">Includes: invoice number, itemized total, DP amount, due date, payment method</div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">03</div>
+        <div><h3>Work Order / Scope Agreement (SPK)</h3>
+          <div class="when">With or after the invoice</div>
+          <p>A one-page agreement locking in exactly what's included — deliverables, file formats, number of revisions, timeline, and usage rights. This is what prevents scope creep on bigger projects, and it's worth having even over WhatsApp.</p>
+          <div class="includes">Includes: deliverables list, revision limit, timeline, usage/license terms, both parties' agreement</div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">04</div>
+        <div><h3>Receipt (Kwitansi)</h3>
+          <div class="when">Right after each payment</div>
+          <p><strong>Worth having, yes</strong> — especially for agency clients who need it for their own bookkeeping, and it's proof on your side that a payment milestone was met. For small/local clients this can just be a simple "Payment received" note; for agencies, a proper numbered receipt is often required before they'll process payment at all.</p>
+          <div class="includes">Includes: amount received, date, what it's for (DP or final), your business name</div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">05</div>
+        <div><h3>Delivery / Handover Note</h3>
+          <div class="when">With final files</div>
+          <p>A short note listing exactly what's being delivered (file names, formats, resolution) and restating the usage license — so there's no ambiguity about what the client can and can't do with the files afterward.</p>
+          <div class="includes">Includes: file list, formats, license terms, revision window close-out</div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">06</div>
+        <div><h3>NDA (as needed)</h3>
+          <div class="when">Before the brief, unreleased products only</div>
+          <p>Not needed for most jobs, but worth having a simple template ready for agency clients working on an unannounced product — it signals professionalism and is sometimes required before they'll even share references.</p>
+          <div class="includes">Includes: confidentiality scope, duration, both parties' signatures</div>
+        </div>
+      </div>
+
+      <div class="note-box">Minimum viable set for WhatsApp orders: <strong>Quotation → Invoice → Receipt → Delivery Note.</strong> Add the Work Order once a project crosses the "Standard" tier or involves an agency.</div>
+    </div>
+
+    <!-- 6 ONBOARDING -->
+    <div class="tab-content" id="tab-6">
+      <h1>Client Onboarding</h1>
+      <hr class="rule">
+      <p class="sub">From first WhatsApp message to a client who reorders — the same eight steps every time.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><h3>Inquiry &amp; qualifying questions</h3><p>First reply asks for product type, reference style, deadline, and rough budget range — before any pricing is discussed.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><h3>Brief collection</h3><p>Collect reference images, brand guidelines/logo files, product photos or specs, and any must-have angles or scenes.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><h3>Quotation &amp; scope confirmation</h3><p>Send the Quotation. Get explicit "yes, proceed" confirmation in writing before moving on.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div><h3>Down payment</h3><p>Send the Invoice for a 50% DP. Work starts only once the DP is confirmed received.</p><div class="tip">Send the Receipt immediately after DP is confirmed.</div></div></div>
+        <div class="step"><div class="step-num">5</div><div><h3>Work-in-progress check-in</h3><p>Share a low-res draft or a single scene partway through — catches direction issues before they cost a full revision round.</p></div></div>
+        <div class="step"><div class="step-num">6</div><div><h3>Revision window</h3><p>Collect all feedback in one batch per round, matching the count in the Quotation/Work Order.</p></div></div>
+        <div class="step"><div class="step-num">7</div><div><h3>Final delivery &amp; close-out</h3><p>Send the remaining balance Invoice, then release final files with the Delivery Note once payment clears. Send the final Receipt.</p></div></div>
+        <div class="step"><div class="step-num">8</div><div><h3>Follow-up</h3><p>A week or two later: ask for a short testimonial and permission to feature the work in the portfolio — the natural moment to mention retainer or bundle pricing.</p></div></div>
+      </div>
+    </div>
+
+    <!-- 7 STRATEGY -->
+    <div class="tab-content" id="tab-7">
+      <h1>Strategy</h1>
+      <hr class="rule">
+      <p class="sub">Six moves, in priority order.</p>
+      <div class="simple-card"><h3>01 — Niche down publicly, stay broad privately</h3><p>Position around "FMCG &amp; product packaging visualization" — the strongest, most awarded work.</p></div>
+      <div class="simple-card"><h3>02 — AI feeds Stream B, not Stream A's quality bar</h3><p>Client work stays hand-finished. AI generation is for marketplace variation sets, not premium client deliverables.</p></div>
+      <div class="simple-card"><h3>03 — Turn the free mockup giveaway into a funnel</h3><p>freetoday.framer.website should link to the portfolio, a WhatsApp CTA, and the marketplace pages.</p></div>
+      <div class="simple-card"><h3>04 — Bundle before you discount</h3><p>Combine packaging + lifestyle scenes + elements as one offer instead of cutting the day rate.</p></div>
+      <div class="simple-card"><h3>05 — Diversify beyond Fastwork</h3><p>Pair Behance credibility with a Fiverr/Upwork presence priced in USD.</p></div>
+      <div class="simple-card"><h3>06 — Track two numbers monthly</h3><p>Revenue per client-hour (Stream A) and new-asset upload/download trend (Stream B).</p></div>
+    </div>
+
+    <!-- 8 PLATFORMS -->
+    <div class="tab-content" id="tab-8">
+      <h1>Where to Post Work</h1>
+      <hr class="rule">
+      <p class="sub">Sequenced, not simultaneous — Behance push, then Fiverr setup, then marketplace batch uploads.</p>
+      <div class="simple-card"><h3>Fastwork — keep, local rate channel</h3><p>74+ orders and top-rated status is real rank. Keep active, but treat it as IDR-only, not where new best work debuts.</p></div>
+      <div class="simple-card"><h3>Behance — keep, lead channel</h3><p>The strongest, most underused asset. Discovery for agencies and brands — this is what landed Widarto Impact-tier work.</p></div>
+      <div class="simple-card"><h3>1. Portfolio site</h3><p>The hub every other platform links back to.</p></div>
+      <div class="simple-card"><h3>2. Fiverr or Upwork</h3><p>Unlocks USD pricing. Fiverr is the more familiar starting point coming from Fastwork.</p></div>
+      <div class="simple-card"><h3>3. IconScout / UI8</h3><p>Stream B home — upload consistently, even in small batches.</p></div>
+      <div class="simple-card"><h3>4. Instagram</h3><p>Fix once the portfolio site is fully populated — discovery for direct brand DMs.</p></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.tab-btn');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.getElementById('tab-'+id).classList.add('active');
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
